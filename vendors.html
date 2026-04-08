@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Setup Guide – DropShop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vendor-hero { background: linear-gradient(135deg, #1e293b, #334155); color: #fff; padding: 60px 20px; text-align: center; }
+    .vendor-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+    .vendor-hero p  { opacity: .8; font-size: 1.1rem; }
+    .vendor-card    { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
+    .vendor-header  { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .vendor-logo    { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+    .vendor-title   { flex: 1; }
+    .vendor-title h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .vendor-title p  { font-size: .85rem; color: var(--muted); }
+    .vendor-badge   { padding: 6px 14px; border-radius: 20px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .badge-free     { background: #d1fae5; color: #065f46; }
+    .badge-paid     { background: #ede9fe; color: #5b21b6; }
+    .badge-best     { background: #fef3c7; color: #92400e; }
+    .products-list  { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .product-tag    { background: #f1f5f9; color: var(--text); padding: 4px 12px; border-radius: 20px; font-size: .8rem; }
+    .steps-list     { counter-reset: steps; list-style: none; margin-top: 14px; }
+    .steps-list li  { counter-increment: steps; display: flex; gap: 14px; margin-bottom: 12px; font-size: .9rem; }
+    .steps-list li::before { content: counter(steps); background: var(--primary); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; flex-shrink: 0; margin-top: 1px; }
+    .info-grid      { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+    .info-item label { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .info-item span  { display: block; font-weight: 600; font-size: .9rem; margin-top: 2px; }
+    .workflow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .wf-step        { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 14px; text-align: center; position: relative; }
+    .wf-step::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.2rem; z-index: 1; }
+    .wf-step:last-child::after { display: none; }
+    .wf-icon        { font-size: 2rem; margin-bottom: 8px; }
+    .wf-step h4     { font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+    .wf-step p      { font-size: .75rem; color: var(--muted); }
+    @media (max-width: 768px) {
+      .workflow-steps { grid-template-columns: 1fr 1fr; }
+      .wf-step::after { display: none; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-wrap">
+  <header id="navbar"></header>
+
+  <div class="vendor-hero">
+    <h1>🏭 Dropshipping Vendor Guide</h1>
+    <p>Everything you need to connect suppliers and start fulfilling orders automatically</p>
+  </div>
+
+  <main>
+    <div class="container" style="padding:48px 20px">
+
+      <!-- How it works -->
+      <div style="margin-bottom:48px">
+        <h2 class="section-title">How Dropshipping Works</h2>
+        <p class="section-sub" style="margin-bottom:28px">You never touch the inventory — suppliers ship directly to your customers</p>
+        <div class="workflow-steps">
+          <div class="wf-step">
+            <div class="wf-icon">🛒</div>
+            <h4>Customer Orders</h4>
+            <p>Customer buys from your DropShop site and pays you</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon">📧</div>
+            <h4>You Receive Order</h4>
+            <p>Order appears in your admin panel with customer details</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon">🏭</div>
+            <h4>Place with Supplier</h4>
+            <p>You forward the order to the supplier (DSers, CJ, etc.)</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon">📦</div>
+            <h4>Supplier Ships</h4>
+            <p>Supplier packs and ships directly to your customer</p>
+          </div>
+          <div class="wf-step">
+            <div class="wf-icon">💰</div>
+            <h4>You Keep Profit</h4>
+            <p>You keep the difference between retail and supplier cost</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profit example -->
+      <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-radius:var(--radius);padding:32px;margin-bottom:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
+        <div>
+          <div style="font-size:1.6rem;font-weight:800">$49.99</div>
+          <div style="opacity:.8;font-size:.85rem">You charge customer</div>
+        </div>
+        <div>
+          <div style="font-size:1.6rem;font-weight:800">−$18.00</div>
+          <div style="opacity:.8;font-size:.85rem">Supplier cost (AliExpress)</div>
+        </div>
+        <div>
+          <div style="font-size:1.6rem;font-weight:800">−$2.99</div>
+          <div style="opacity:.8;font-size:.85rem">Payment processing (~3%)</div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px">
+          <div style="font-size:1.8rem;font-weight:800">$29.00</div>
+          <div style="opacity:.9;font-size:.85rem;font-weight:600">Your profit per sale</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Recommended Suppliers</h2>
+      <p class="section-sub">These vendors handle all packaging and shipping — sign up, find your products, and start fulfilling</p>
+
+      <!-- CJDropshipping -->
+      <div class="vendor-card">
+        <div class="vendor-header">
+          <div class="vendor-logo" style="background:#fff3cd">🏭</div>
+          <div class="vendor-title">
+            <h2>CJDropshipping</h2>
+            <p>Best all-around: warehouses in US, UK, EU &amp; China. Fast shipping, white-label packaging.</p>
+          </div>
+          <span class="vendor-badge badge-best">⭐ Recommended</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Cost</label><span>Free to join · Pay per order</span></div>
+          <div class="info-item"><label>Shipping Time</label><span>7–15 days (US warehouse: 3–7 days)</span></div>
+          <div class="info-item"><label>Min Order</label><span>No minimum</span></div>
+          <div class="info-item"><label>White-Label</label><span>Yes — custom packaging &amp; logo</span></div>
+        </div>
+        <div class="products-list">
+          <span class="product-tag">⚡ Electronics</span>
+          <span class="product-tag">🏃 Sports</span>
+          <span class="product-tag">🏡 Home &amp; Garden</span>
+          <span class="product-tag">✨ Beauty</span>
+          <span class="product-tag">500,000+ products</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">Products in this store sourced here: Headphones, Portable Charger, Desk Lamp, Yoga Mat, Jump Rope, Nail Kit</p>
+        <ol class="steps-list">
+          <li>Go to <strong>cjdropshipping.com</strong> → click Sign Up (free)</li>
+          <li>Search for your product (e.g. "wireless headphones") — compare prices</li>
+          <li>Click <strong>List Item</strong> and note the product ID / URL</li>
+          <li>When a customer orders, go to CJ → <strong>My Orders → Create Order</strong> → paste customer address</li>
+          <li>CJ packs and ships directly. You get a tracking number to forward to customer.</li>
+        </ol>
+      </div>
+
+      <!-- AliExpress / DSers -->
+      <div class="vendor-card">
+        <div class="vendor-header">
+          <div class="vendor-logo" style="background:#fff0f0">🛒</div>
+          <div class="vendor-title">
+            <h2>AliExpress + DSers</h2>
+            <p>Largest product selection on earth. DSers automates order forwarding.</p>
+          </div>
+          <span class="vendor-badge badge-free">Free</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Cost</label><span>Free (DSers has a free tier)</span></div>
+          <div class="info-item"><label>Shipping Time</label><span>10–20 days standard · AliExpress Premium: 7–10 days</span></div>
+          <div class="info-item"><label>Min Order</label><span>No minimum — order 1 at a time</span></div>
+          <div class="info-item"><label>White-Label</label><span>Message supplier to skip invoice/branding</span></div>
+        </div>
+        <div class="products-list">
+          <span class="product-tag">⚡ Electronics</span>
+          <span class="product-tag">👕 Clothing</span>
+          <span class="product-tag">✨ Beauty</span>
+          <span class="product-tag">100M+ products</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">Products in this store sourced here: Smart Watch, Mechanical Keyboard, Sunglasses, Wall Clock, Resistance Bands, Lip Balm</p>
+        <ol class="steps-list">
+          <li>Create a free account at <strong>aliexpress.com</strong></li>
+          <li>Sign up for <strong>dsers.com</strong> (free plan handles up to 3,000 products)</li>
+          <li>In DSers, connect your AliExpress account</li>
+          <li>Find products on AliExpress, add them to DSers as your "mapped" products</li>
+          <li>When an order comes in, DSers lets you fulfill it with 1 click → AliExpress ships to customer</li>
+        </ol>
+      </div>
+
+      <!-- Spocket -->
+      <div class="vendor-card">
+        <div class="vendor-header">
+          <div class="vendor-logo" style="background:#ede9fe">🇺🇸</div>
+          <div class="vendor-title">
+            <h2>Spocket</h2>
+            <p>US &amp; EU based suppliers. Much faster shipping (2–7 days). Higher quality products.</p>
+          </div>
+          <span class="vendor-badge badge-paid">From $24/mo</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Cost</label><span>$24/mo Starter · $49/mo Pro · 14-day free trial</span></div>
+          <div class="info-item"><label>Shipping Time</label><span>2–7 days (US/EU suppliers)</span></div>
+          <div class="info-item"><label>Min Order</label><span>No minimum</span></div>
+          <div class="info-item"><label>White-Label</label><span>Yes — branded invoices on Pro plan</span></div>
+        </div>
+        <div class="products-list">
+          <span class="product-tag">👕 Fashion</span>
+          <span class="product-tag">🏡 Home Decor</span>
+          <span class="product-tag">✨ Beauty</span>
+          <span class="product-tag">🏃 Sports</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">Products in this store sourced here: Sneakers, Plant Pots, Throw Blanket, Gym Bag, Hair Brush, Perfume</p>
+        <ol class="steps-list">
+          <li>Sign up at <strong>spocket.co</strong> — start 14-day free trial</li>
+          <li>Browse the product catalog and "Add to Import List" for items you want to sell</li>
+          <li>When you receive an order, go to Spocket → Orders → click <strong>Order Product</strong></li>
+          <li>Spocket automatically sends order to the US/EU supplier</li>
+          <li>Customer receives in 2–7 days with branded packaging</li>
+        </ol>
+      </div>
+
+      <!-- Zendrop -->
+      <div class="vendor-card">
+        <div class="vendor-header">
+          <div class="vendor-logo" style="background:#d1fae5">⚡</div>
+          <div class="vendor-title">
+            <h2>Zendrop</h2>
+            <p>Auto-fulfillment with fast US shipping. Built-in subscription boxes &amp; custom branding.</p>
+          </div>
+          <span class="vendor-badge badge-free">Free plan available</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Cost</label><span>Free (25 orders/mo) · $49/mo unlimited</span></div>
+          <div class="info-item"><label>Shipping Time</label><span>5–8 days US · 7–14 international</span></div>
+          <div class="info-item"><label>Auto-Fulfillment</label><span>Yes — fully automatic</span></div>
+          <div class="info-item"><label>White-Label</label><span>Yes — custom packing slips &amp; thank-you cards</span></div>
+        </div>
+        <div class="products-list">
+          <span class="product-tag">⚡ Electronics</span>
+          <span class="product-tag">🏡 Home</span>
+          <span class="product-tag">✨ Beauty</span>
+          <span class="product-tag">1M+ products</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">Products in this store sourced here: Webcam, Candles, Water Bottle, Face Masks</p>
+        <ol class="steps-list">
+          <li>Sign up free at <strong>zendrop.com</strong></li>
+          <li>Search products → click <strong>Add to Store</strong></li>
+          <li>Enable Auto-Fulfillment in settings (paid plan)</li>
+          <li>Orders placed on your site get automatically forwarded to Zendrop</li>
+          <li>Zendrop ships with your branding — tracking auto-sent to customer</li>
+        </ol>
+      </div>
+
+      <!-- Printful (clothing) -->
+      <div class="vendor-card">
+        <div class="vendor-header">
+          <div class="vendor-logo" style="background:#fce7f3">👕</div>
+          <div class="vendor-title">
+            <h2>Printful</h2>
+            <p>Print-on-demand clothing with your own designs. No inventory, ships worldwide.</p>
+          </div>
+          <span class="vendor-badge badge-free">Free — pay per order</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Cost</label><span>Free to sign up · pay product cost per order</span></div>
+          <div class="info-item"><label>Shipping Time</label><span>3–7 days US · 10–20 days international</span></div>
+          <div class="info-item"><label>Branding</label><span>Your logo on labels, packing slips, inserts</span></div>
+          <div class="info-item"><label>Products</label><span>T-shirts, hoodies, hats, mugs, posters, bags</span></div>
+        </div>
+        <div class="products-list">
+          <span class="product-tag">👕 T-Shirts</span>
+          <span class="product-tag">🧥 Hoodies</span>
+          <span class="product-tag">🧢 Hats</span>
+          <span class="product-tag">Custom branding</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">Products in this store sourced here: Hoodie, T-Shirt, Baseball Cap</p>
+        <ol class="steps-list">
+          <li>Sign up free at <strong>printful.com</strong></li>
+          <li>Create your product designs using their free mockup generator</li>
+          <li>Get your product mockup images and update them in the admin panel</li>
+          <li>When a customer orders, manually create the order in Printful with their address</li>
+          <li>Printful prints, packs, and ships with your branding</li>
+        </ol>
+      </div>
+
+      <!-- Manual Fulfillment Workflow -->
+      <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:var(--radius);padding:32px;margin-top:12px">
+        <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">📋 Your Daily Fulfillment Routine</h2>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px">Since this site stores orders in the browser, here's how to manage fulfillment manually:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <h4 style="margin-bottom:10px;font-size:.95rem">Step-by-step daily workflow:</h4>
+            <ol class="steps-list">
+              <li>Open <strong>admin.html</strong> (password: admin123) to view order stats</li>
+              <li>Open browser DevTools → Application → LocalStorage → find <code>dropship_orders</code></li>
+              <li>Copy each new order's customer name, address, and product SKU</li>
+              <li>Go to the supplier site (CJ/DSers/Spocket/Zendrop) and place the order</li>
+              <li>Email the customer their tracking number once you receive it</li>
+            </ol>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px;font-size:.95rem">To scale up (recommended next steps):</h4>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.9rem">
+              <li style="display:flex;gap:10px"><span style="color:var(--primary);font-weight:700">1.</span> Deploy to Netlify (free) so customers can actually access it</li>
+              <li style="display:flex;gap:10px"><span style="color:var(--primary);font-weight:700">2.</span> Add a real backend (e.g. Supabase) to store orders in a database</li>
+              <li style="display:flex;gap:10px"><span style="color:var(--primary);font-weight:700">3.</span> Integrate real Stripe payments (replace the payment form)</li>
+              <li style="display:flex;gap:10px"><span style="color:var(--primary);font-weight:700">4.</span> Connect a Zendrop/Spocket API for auto-fulfillment</li>
+              <li style="display:flex;gap:10px"><span style="color:var(--primary);font-weight:700">5.</span> Or migrate to Shopify + DSers for a fully automated setup</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
