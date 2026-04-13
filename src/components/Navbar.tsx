@@ -3,17 +3,30 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
+import clsx from 'clsx';
 
-export default function Navbar() {
+interface NavbarProps {
+  sidebarAware?: boolean;
+}
+
+export default function Navbar({ sidebarAware = false }: NavbarProps) {
   const { user, signOut, loading } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 glass border-b border-surface-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className={clsx(
+      'sticky top-0 z-30 glass border-b border-surface-200',
+    )}>
+      <div className={clsx(
+        'mx-auto px-4 sm:px-6 lg:px-8',
+        !sidebarAware && 'max-w-7xl'
+      )}>
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
+          {/* Logo - hidden on desktop when sidebar is present */}
+          <Link href="/" className={clsx(
+            'flex items-center gap-2',
+            sidebarAware && 'lg:hidden'
+          )}>
             <div className="w-9 h-9 bg-gradient-to-br from-python-yellow to-python-blue rounded-lg flex items-center justify-center shadow-md">
               <span className="text-white font-bold text-lg">P</span>
             </div>
@@ -22,15 +35,21 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Spacer when sidebar hides logo */}
+          {sidebarAware && <div className="hidden lg:block" />}
+
+          {/* Desktop Nav - hidden when sidebar handles nav */}
+          <div className={clsx(
+            'hidden md:flex items-center gap-1',
+            sidebarAware && 'lg:hidden'
+          )}>
             <Link href="/levels" className="btn-ghost">Levels</Link>
             {user && <Link href="/dashboard" className="btn-ghost">Dashboard</Link>}
             <Link href="/pricing" className="btn-ghost">Pro</Link>
           </div>
 
-          {/* Auth */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Auth / User */}
+          <div className="hidden md:flex items-center gap-3 ml-auto">
             {loading ? (
               <div className="w-8 h-8 rounded-full bg-surface-200 animate-pulse" />
             ) : user ? (
