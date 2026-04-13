@@ -14,19 +14,19 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 bg-gradient-to-br from-python-yellow to-python-blue rounded-lg flex items-center justify-center shadow-md">
-              <span className="text-white font-bold text-lg">P</span>
+            <div className="w-9 h-9 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center shadow-md">
+              <span className="text-white font-bold text-lg">D</span>
             </div>
             <span className="text-xl font-bold text-surface-900">
-              Py<span className="text-brand-600">Quest</span>
+              Dev<span className="text-brand-600">Core</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
-            <Link href="/levels" className="btn-ghost">Levels</Link>
-            {user && <Link href="/dashboard" className="btn-ghost">Dashboard</Link>}
-            <Link href="/pricing" className="btn-ghost">Pro</Link>
+            <Link href="/learn" className="hover:bg-slate-100 text-slate-600 font-medium px-3 py-2 rounded-lg transition-colors text-sm">Levels</Link>
+            {user && <Link href="/dashboard" className="hover:bg-slate-100 text-slate-600 font-medium px-3 py-2 rounded-lg transition-colors text-sm">Dashboard</Link>}
+            <Link href="/pricing" className="hover:bg-slate-100 text-slate-600 font-medium px-3 py-2 rounded-lg transition-colors text-sm">Pro</Link>
           </div>
 
           {/* Auth */}
@@ -63,8 +63,8 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <Link href="/auth/login" className="btn-ghost text-sm">Log In</Link>
-                <Link href="/auth/signup" className="btn-primary text-sm !px-4 !py-2">Start Free</Link>
+                <Link href="/auth/login" className="hover:bg-slate-100 text-slate-600 font-medium px-3 py-2 rounded-lg transition-colors text-sm text-sm">Log In</Link>
+                <Link href="/auth/signup" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm hover:shadow-md text-sm !px-4 !py-2">Start Free</Link>
               </div>
             )}
           </div>
@@ -87,13 +87,13 @@ export default function Navbar() {
         {/* Mobile Menu */}
         {mobileOpen && (
           <div className="md:hidden py-4 border-t border-surface-200 space-y-2">
-            <Link href="/levels" className="block px-4 py-2 rounded-lg hover:bg-surface-100">Levels</Link>
+            <Link href="/learn" className="block px-4 py-2 rounded-lg hover:bg-surface-100">Levels</Link>
             {user && <Link href="/dashboard" className="block px-4 py-2 rounded-lg hover:bg-surface-100">Dashboard</Link>}
             <Link href="/pricing" className="block px-4 py-2 rounded-lg hover:bg-surface-100">Pro</Link>
             {!user && (
               <div className="pt-2 space-y-2 border-t border-surface-200 mt-2">
                 <Link href="/auth/login" className="block px-4 py-2 rounded-lg hover:bg-surface-100">Log In</Link>
-                <Link href="/auth/signup" className="block btn-primary text-center mx-4">Start Free</Link>
+                <Link href="/auth/signup" className="block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm text-center mx-4">Start Free</Link>
               </div>
             )}
           </div>

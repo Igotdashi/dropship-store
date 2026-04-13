@@ -18,7 +18,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Demo user for when Supabase is not configured
 const DEMO_USER: User = {
   id: 'demo-user',
-  email: 'demo@pyquest.dev',
+  email: 'demo@devcore.dev',
   display_name: 'Python Learner',
   is_premium: false,
   xp: 0,
@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isSupabaseConfigured()) {
       // Load demo user from localStorage
-      const saved = localStorage.getItem('pyquest_demo_user');
+      const saved = localStorage.getItem('devcore_demo_user');
       if (saved) {
         setUser(JSON.parse(saved));
       }
@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!isSupabaseConfigured()) {
       const demoUser = { ...DEMO_USER, email, display_name: email.split('@')[0] };
       setUser(demoUser);
-      localStorage.setItem('pyquest_demo_user', JSON.stringify(demoUser));
+      localStorage.setItem('devcore_demo_user', JSON.stringify(demoUser));
       return {};
     }
 
@@ -98,7 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!isSupabaseConfigured()) {
       const demoUser = { ...DEMO_USER, email, display_name: name };
       setUser(demoUser);
-      localStorage.setItem('pyquest_demo_user', JSON.stringify(demoUser));
+      localStorage.setItem('devcore_demo_user', JSON.stringify(demoUser));
       return {};
     }
 
@@ -122,7 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = async () => {
     if (!isSupabaseConfigured()) {
       setUser(null);
-      localStorage.removeItem('pyquest_demo_user');
+      localStorage.removeItem('devcore_demo_user');
       return;
     }
     await supabase.auth.signOut();
@@ -137,7 +137,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const updated = { ...prev, xp: newXp, level: newLevel };
 
       if (!isSupabaseConfigured()) {
-        localStorage.setItem('pyquest_demo_user', JSON.stringify(updated));
+        localStorage.setItem('devcore_demo_user', JSON.stringify(updated));
       } else {
         supabase.from('users').update({ xp: newXp, level: newLevel }).eq('id', prev.id);
       }

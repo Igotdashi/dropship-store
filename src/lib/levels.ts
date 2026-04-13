@@ -10,7 +10,7 @@ export const GAME_LEVELS: GameLevel[] = [
     xp_reward: 50,
     is_premium: false,
     category: 'Basics',
-    instructions: `# Welcome to PyQuest! 🐍
+    instructions: `# Welcome to DevCore! 🐍
 
 Your first mission: make Python say hello to the world.
 

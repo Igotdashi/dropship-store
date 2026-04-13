@@ -73,10 +73,10 @@ export default function HomePage() {
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/levels" className="btn-primary text-lg !px-8 !py-4">
+              <Link href="/learn" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm hover:shadow-md text-lg !px-8 !py-4">
                 Start Coding Free
               </Link>
-              <Link href="/pricing" className="btn-secondary text-lg !px-8 !py-4">
+              <Link href="/pricing" className="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-2.5 rounded-lg transition-all text-lg !px-8 !py-4">
                 View Pro Plan
               </Link>
             </div>
@@ -94,7 +94,7 @@ export default function HomePage() {
 
           {/* Code Preview */}
           <div className="mt-20 max-w-4xl mx-auto">
-            <div className="card overflow-hidden shadow-2xl shadow-brand-600/10">
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden shadow-2xl shadow-brand-600/10">
               <div className="flex items-center gap-2 px-4 py-3 bg-surface-900 border-b border-surface-700">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -147,7 +147,7 @@ export default function HomePage() {
             {FEATURES.map((feature) => (
               <div
                 key={feature.title}
-                className="card p-8 hover:-translate-y-1 transition-transform duration-300"
+                className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 hover:-translate-y-1 transition-transform duration-300"
               >
                 <div className="text-4xl mb-4">{feature.icon}</div>
                 <h3 className="text-xl font-bold text-surface-900 mb-2">{feature.title}</h3>
@@ -161,7 +161,7 @@ export default function HomePage() {
       {/* CTA */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="card p-12 bg-gradient-to-br from-surface-900 to-surface-800">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-12 bg-gradient-to-br from-surface-900 to-surface-800">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
               Ready to start your Python journey?
             </h2>
@@ -169,7 +169,7 @@ export default function HomePage() {
               Join thousands of learners mastering Python through interactive challenges.
               First 6 levels are completely free.
             </p>
-            <Link href="/auth/signup" className="btn-primary text-lg !px-10 !py-4 !bg-python-yellow !text-surface-900 hover:!bg-yellow-400">
+            <Link href="/auth/signup" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm hover:shadow-md text-lg !px-10 !py-4 !bg-python-yellow !text-surface-900 hover:!bg-yellow-400">
               Create Free Account
             </Link>
           </div>
@@ -181,10 +181,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-python-yellow to-python-blue rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">P</span>
+              <div className="w-8 h-8 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold">D</span>
               </div>
-              <span className="font-bold text-surface-900">PyQuest</span>
+              <span className="font-bold text-surface-900">DevCore</span>
             </div>
             <p className="text-surface-500 text-sm">
               Built for Python learners. Learn by doing.
